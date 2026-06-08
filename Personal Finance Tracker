@@ -1,0 +1,97 @@
+print("Personal Finance Tracker")
+
+transactions = []
+
+
+def add_income():
+    amount = float(input("Enter income amount (R): "))
+    transactions.append({"type": "Income", "amount": amount})
+    print("Income added successfully.\n")
+
+
+def add_expense():
+    amount = float(input("Enter expense amount (R): "))
+    transactions.append({"type": "Expense", "amount": amount})
+    print("Expense added successfully.\n")
+
+
+def view_balance():
+    balance = 0
+
+    for transaction in transactions:
+        if transaction["type"] == "Income":
+            balance += transaction["amount"]
+        else:
+            balance -= transaction["amount"]
+
+    print(f"\nCurrent Balance: R{balance:.2f}\n")
+
+
+def view_transactions():
+    if len(transactions) == 0:
+        print("\nNo transactions found.\n")
+        return
+
+    print("\nTransaction History:")
+    for transaction in transactions:
+        print(f"{transaction['type']}: R{transaction['amount']:.2f}")
+
+    print()
+
+
+def save_transactions():
+    with open("transactions.txt", "w") as file:
+        for transaction in transactions:
+            file.write(
+                f"{transaction['type']},{transaction['amount']}\n"
+            )
+
+
+def load_transactions():
+    try:
+        with open("transactions.txt", "r") as file:
+            for line in file:
+                transaction_type, amount = line.strip().split(",")
+                transactions.append({
+                    "type": transaction_type,
+                    "amount": float(amount)
+                })
+    except FileNotFoundError:
+        pass
+
+
+def menu():
+    load_transactions()
+
+    while True:
+        print("=== Personal Finance Tracker ===")
+        print("1. Add Income")
+        print("2. Add Expense")
+        print("3. View Balance")
+        print("4. View Transactions")
+        print("5. Save and Exit")
+
+        choice = input("Choose an option: ")
+
+        if choice == "1":
+            add_income()
+
+        elif choice == "2":
+            add_expense()
+
+        elif choice == "3":
+            view_balance()
+
+        elif choice == "4":
+            view_transactions()
+
+        elif choice == "5":
+            save_transactions()
+            print("Data saved. Goodbye!")
+            break
+
+        else:
+            print("Invalid option. Try again.\n")
+
+
+menu()
